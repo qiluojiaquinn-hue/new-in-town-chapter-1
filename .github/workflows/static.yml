@@ -1,0 +1,38 @@
+name: Deploy Chapter 1 to GitHub Pages
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site.zip.part-*'
+      - '.github/workflows/static.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Assemble and verify site files
+        shell: bash
+        run: |
+          cat site.zip.part-aa site.zip.part-ab > site.zip
+          echo '68becde1931eb71f05fdf51b9f953e447c9cbec9ba862bf5397547ba898838e5  site.zip' | sha256sum --check
+          unzip -q site.zip -d site
+          test -f site/index.html
+          test -s site/assets/voice/officer-passport.mp3
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy site
+        id: deployment
+        uses: actions/deploy-pages@v5
