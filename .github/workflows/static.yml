@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'site-v2-release.zip'
+      - 'site-v3-release.zip'
       - '.github/workflows/static.yml'
   workflow_dispatch:
 permissions:
@@ -25,9 +25,10 @@ jobs:
       - name: Verify and unpack site files
         shell: bash
         run: |
-          echo 'c0349f2863bdef79029844ec85c5fa529ccbf03710014c384f2752b06d4bfefc  site-v2-release.zip' | sha256sum --check
-          unzip -q site-v2-release.zip -d site
+          echo '5d9cab9dc6848da068568fb3a47f53cedbdd35fa638281317b3f18c035d02c94  site-v3-release.zip' | sha256sum --check
+          unzip -q site-v3-release.zip -d site
           test -f site/index.html
+          test -s site/assets/cat_arrivals_v6_web_lite.glb
           test -s site/assets/voice/officer-passport.mp3
       - uses: actions/upload-pages-artifact@v3
         with:
