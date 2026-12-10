@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'site-v9-release.zip'
+      - 'site-v13-release.zip'
       - '.github/workflows/static.yml'
   workflow_dispatch:
 permissions:
@@ -25,8 +25,8 @@ jobs:
       - name: Verify and unpack site files
         shell: bash
         run: |
-          echo '5e67a7009ae73bd3647d7251a50279592dd7c85a6612b95c55049fd1914a6e1c  site-v9-release.zip' | sha256sum --check
-          unzip -q site-v9-release.zip -d site
+          echo '05fa4d69be541304a72a915ea168c5c8cfc957b6c27be61c612e5244333ff259  site-v13-release.zip' | sha256sum --check
+          unzip -q site-v13-release.zip -d site
           test -f site/index.html
           test -s site/assets/cat_loading.webp
           test -s site/assets/sfx_hooray.mp3
